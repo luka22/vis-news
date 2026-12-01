@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -71,8 +71,20 @@ jobs:
         with:
           path: ./docs
 
+      # deploy-pages sometimes queries the artifact API before the just-uploaded
+      # artifact is listed ("Found 0 artifact(s)"). Retry once after a pause.
       - name: Deploy to GitHub Pages
-        id: deploy
+        id: deploy_first
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Wait before retrying deploy
+        if: ${{ steps.deploy_first.outcome == 'failure' }}
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deploy_retry
+        if: ${{ steps.deploy_first.outcome == 'failure' }}
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
       - name: Fail if aggregator failed
