@@ -3,6 +3,7 @@ import hashlib
 from dataclasses import dataclass, field
 from datetime import datetime, UTC
 from pathlib import Path
+from urllib.parse import urlparse
 
 DB_PATH = Path(__file__).parent.parent / "data" / "seen.db"
 
@@ -22,6 +23,16 @@ class Article:
 
     def __post_init__(self):
         self.url_hash = hashlib.sha256(self.url.encode()).hexdigest()[:16]
+
+
+def has_safe_url(article: Article) -> bool:
+    """True if the article links to a plain http(s) URL.
+
+    URLs come straight from third-party feeds and end up in <a href>.
+    Jinja autoescaping doesn't stop a `javascript:` or `data:` URL, so
+    anything that isn't http(s) is rejected before it reaches the site.
+    """
+    return urlparse(article.url.strip()).scheme.lower() in ("http", "https")
 
 
 def get_conn() -> sqlite3.Connection:

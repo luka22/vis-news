@@ -22,7 +22,7 @@ from scrapers.tportal import TportalScraper
 from scrapers.jutarnji import JutarnjiScraper
 from scrapers.hrt import HrtScraper
 from scrapers.n1 import N1Scraper
-from core.storage import filter_new, mark_seen, get_recent
+from core.storage import filter_new, mark_seen, get_recent, has_safe_url
 from core.dedup import dedup_cross_source
 from core.summarize import summarize_articles
 from output.web import render
@@ -58,6 +58,12 @@ def main(dry_run: bool = False) -> int:
             all_articles.extend(found)
         except Exception as e:
             print(f"[{scraper.source}] ERROR: {e}", file=sys.stderr)
+
+    # 1b. drop anything whose link isn't plain http(s), e.g. javascript: from a tampered feed
+    unsafe = [a for a in all_articles if not has_safe_url(a)]
+    for a in unsafe:
+        print(f"[{a.source}] dropped non-http(s) URL: {a.url[:80]!r}", file=sys.stderr)
+    all_articles = [a for a in all_articles if has_safe_url(a)]
 
     # 2. filter already-seen URLs
     new_articles = filter_new(all_articles)

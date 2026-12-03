@@ -1,6 +1,20 @@
 from datetime import datetime, UTC
 import core.storage as storage
-from core.storage import Article, filter_new, mark_seen, get_recent
+from core.storage import Article, filter_new, mark_seen, get_recent, has_safe_url
+
+
+def test_has_safe_url_allows_only_http_and_https():
+    def ok(url):
+        return has_safe_url(Article(url=url, title="t", source="s"))
+
+    assert ok("https://gradvis.hr/vijest-1")
+    assert ok("http://islandvis.blogspot.com/post")
+    assert ok("HTTPS://index.hr/x")
+    assert not ok("javascript:alert(1)")
+    assert not ok("  JavaScript:alert(1)")
+    assert not ok("data:text/html,<script>alert(1)</script>")
+    assert not ok("/relative/path")
+    assert not ok("")
 
 
 def test_url_hash_is_derived_and_stable():
