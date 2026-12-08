@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Daily news aggregator for Vis, a small Croatian island (~3,500 residents). Scrapes 12 sources, deduplicates, summarizes in both Croatian (Split/Dalmatian dialect) and English via Claude API, and renders a static HTML site deployed to GitHub Pages daily at 05:00 UTC.
+Daily news aggregator for Vis, a small Croatian island (~3,500 residents). Scrapes 12 sources, deduplicates, summarizes in both Croatian (Split/Dalmatian dialect) and English via Claude API, and renders a static HTML site deployed to GitHub Pages (issa.news) daily at 03:23 UTC.
 
 Live site: **https://issa.news**
 

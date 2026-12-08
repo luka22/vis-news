@@ -28,7 +28,7 @@ Automated daily news aggregator for [Vis](https://en.wikipedia.org/wiki/Vis), a 
 ## How it works
 
 ```
-┌───────────────────────── GitHub Actions · daily 05:00 UTC ────────────────────────┐
+┌───────────────────────── GitHub Actions · daily 03:23 UTC ────────────────────────┐
 │                                                                                    │
 │   DIRECT ACCESS                          CLOUDFLARE BLOCKED                       │
 │   ┌──────────────────────┐               ┌──────────────────────┐                 │
@@ -69,7 +69,7 @@ Automated daily news aggregator for [Vis](https://en.wikipedia.org/wiki/Vis), a 
                                   ▼
                        ┌──────────────────────┐
                        │    GitHub Pages      │
-                       │    visnews.hr (TBD)  │
+                       │    issa.news         │
                        └──────────────────────┘
 ```
 
@@ -130,7 +130,7 @@ No network access or API keys needed — see `CLAUDE.md` for what's covered.
 
 ## GitHub Actions deployment
 
-The workflow runs automatically every day at 05:00 UTC and deploys to GitHub Pages.
+The workflow runs automatically every day at 03:23 UTC (GitHub may start scheduled runs late) and deploys to GitHub Pages.
 A separate `test.yml` workflow runs `pytest` and a dry-run pipeline on every pull
 request (no secrets required).
 
